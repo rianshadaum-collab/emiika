@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Emíika Fit Wear</title>
+<meta name="claude:search" content="Site de loja de roupas fitness femininas, com conjuntos de top e legging ou short em tons de marrom chocolate e creme. Tem banner principal, vantagens da loja, vitrine de conjuntos e botões de compra pelo WhatsApp. Visual elegante, parecido com uma loja de moda fitness premium.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --choco:#3d261c; --choco-2:#5a3a2c; --caramelo:#a9795f; --areia:#d9b8a3;
+  --creme:#f3e6dc; --creme-2:#ead7c8; --texto:#2b1a13; --verde:#25d366;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--creme);color:var(--texto);font-family:"Jost","Helvetica Neue",Arial,sans-serif;line-height:1.5;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--areia);outline-offset:3px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+
+/* Topo */
+header{position:sticky;top:0;z-index:20;background:var(--choco);color:var(--creme);display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+header nav{display:none;gap:28px;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+header nav a:hover{color:var(--areia)}
+.menu-btn,.bag-btn{background:none;border:0;color:var(--creme);width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+
+/* ===== ESPAÇO DA LOGO =====
+   Para colocar sua logo: troque o conteúdo de <a class="logo"> por
+   <img src="SUA-LOGO.png" alt="Emíika Fit Wear"> */
+.logo{display:grid;place-items:center;min-width:150px;min-height:48px;padding:4px 14px;border:1px dashed var(--caramelo);border-radius:6px;text-align:center;font-size:12px;letter-spacing:.2em;color:var(--areia)}
+.logo img{display:block;max-height:52px;width:auto}
+
+/* Hero */
+.hero{background:linear-gradient(120deg,var(--choco) 10%,var(--choco-2) 60%,var(--caramelo) 130%);color:var(--creme);position:relative;overflow:hidden}
+.hero .wrap{max-width:1100px;margin:0 auto;padding:56px 24px;display:grid;gap:32px;align-items:center}
+.hero h1{margin:0;font-size:clamp(44px,12vw,92px);font-weight:300;letter-spacing:.12em;line-height:1}
+.hero .sub{margin:6px 0 0;letter-spacing:.5em;font-size:13px;color:var(--areia)}
+.hero p{max-width:30ch;letter-spacing:.18em;font-size:14px;line-height:2;margin:28px 0}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border:1px solid var(--creme);border-radius:999px;letter-spacing:.16em;font-size:13px;text-transform:uppercase;cursor:pointer;background:none;color:inherit;font-family:inherit;transition:background .2s,color .2s}
+.btn:hover{background:var(--creme);color:var(--choco)}
+.hero-photo{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;background:radial-gradient(circle at 50% 30%,var(--caramelo),var(--choco-2) 70%);display:grid;place-items:center;text-align:center;color:var(--creme);font-size:13px;letter-spacing:.12em;padding:20px;border:1px solid rgba(243,230,220,.25)}
+
+/* Vantagens */
+.perks{max-width:1000px;margin:-28px auto 0;position:relative;z-index:2;background:var(--choco);color:var(--creme);border-radius:24px;display:grid;grid-template-columns:repeat(3,1fr);padding:22px 8px;width:calc(100% - 32px);box-shadow:0 10px 30px rgba(61,38,28,.35)}
+.perks div{text-align:center;padding:4px 8px;font-size:13px}
+.perks div+div{border-left:1px solid rgba(243,230,220,.25)}
+.perks svg{width:34px;height:34px;stroke:var(--creme);fill:none;stroke-width:1.2;margin-bottom:6px}
+
+/* Vitrine */
+section{max-width:1100px;margin:0 auto;padding:64px 20px 8px}
+.titulo{display:flex;align-items:center;gap:16px;justify-content:center;margin:0 0 32px;font-weight:400;font-size:15px;letter-spacing:.3em;text-transform:uppercase}
+.titulo::before,.titulo::after{content:"";flex:1;max-width:120px;height:1px;background:var(--choco-2)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{display:flex;flex-direction:column}
+.foto{position:relative;aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,var(--areia),var(--caramelo) 90%);display:grid;place-items:center;color:var(--choco);font-size:12px;letter-spacing:.12em;text-align:center;padding:12px}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:20px}
+.tag{position:absolute;left:12px;bottom:12px;background:var(--choco);color:var(--creme);padding:3px 14px;border-radius:999px;font-size:13px}
+.fav{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(243,230,220,.85);cursor:pointer;display:grid;place-items:center}
+.fav svg{width:20px;height:20px;fill:none;stroke:var(--choco);stroke-width:1.6}
+.fav[aria-pressed="true"] svg{fill:var(--choco)}
+.card h3{margin:12px 0 0;font-weight:400;font-size:17px}
+.preco{font-weight:600;font-size:19px;margin:2px 0 12px}
+.comprar{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:8px;background:var(--choco);color:var(--creme);padding:12px;border-radius:999px;font-size:14px;letter-spacing:.06em}
+.comprar:hover{background:var(--choco-2)}
+.comprar svg,.zap svg{width:18px;height:18px;fill:currentColor}
+
+/* Sobre / contato */
+.sobre{text-align:center;max-width:640px}
+.sobre h2{font-size:clamp(30px,6vw,44px);font-weight:400;margin:0 0 14px;color:var(--choco)}
+.sobre p{margin:0 0 26px}
+.sobre .btn{border-color:var(--choco);color:var(--choco)}
+.sobre .btn:hover{background:var(--choco);color:var(--creme)}
+footer{background:var(--choco);color:var(--areia);text-align:center;padding:28px 20px;margin-top:56px;font-size:13px;letter-spacing:.1em}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--choco-2);color:var(--creme);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);border:1px solid var(--areia)}
+.zap svg{width:32px;height:32px}
+.zap:hover{background:var(--verde);color:#fff}
+
+/* Menu inferior (celular) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--choco);color:var(--creme);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.tabbar a{display:grid;justify-items:center;gap:2px;font-size:12px;padding:4px 0}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:var(--creme);stroke-width:1.4}
+
+.bag-btn,.tabbar a{position:relative}
+.badge{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--areia);color:var(--choco);font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.tabbar .badge{top:-2px;right:calc(50% - 26px)}
+.filtros{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 28px}
+.chip{border:1px solid var(--choco-2);background:none;color:var(--choco);padding:10px 20px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--choco);color:var(--creme)}
+.tam{width:100%;margin:0 0 10px;padding:9px 12px;border:1px solid var(--areia);border-radius:12px;background:var(--creme-2);color:var(--texto);font:inherit;font-size:14px}
+button.comprar,a.comprar{width:100%;border:0;cursor:pointer;font-family:inherit}
+.vazio{grid-column:1/-1;text-align:center;opacity:.7;padding:24px;list-style:none}
+.fundo{position:fixed;inset:0;z-index:50;background:rgba(43,26,19,.55);display:none}
+.fundo.on{display:flex}
+#aviso{align-items:center;justify-content:center;padding:20px}
+.caixa{background:var(--creme);border-radius:24px;padding:28px 24px;max-width:380px;width:100%;text-align:center}
+.caixa h3{margin:0 0 6px;font-size:26px;font-weight:500}
+.caixa .btn,.painel .btn{width:100%;justify-content:center;margin-top:10px;border-color:var(--choco);color:var(--choco)}
+.caixa .btn.cheio{background:var(--choco);color:var(--creme)}
+#sacolaFundo{justify-content:flex-end}
+.painel{background:var(--creme);width:min(420px,100%);height:100%;display:flex;flex-direction:column;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.topo{display:flex;justify-content:space-between;align-items:center}
+.topo h3{margin:0;font-size:28px;font-weight:500}
+.x{background:none;border:0;font-size:22px;color:var(--choco);cursor:pointer;width:44px;height:44px}
+#itens{list-style:none;margin:16px 0;padding:0;overflow:auto;flex:1}
+#itens li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--creme-2)}
+.qtd{display:flex;align-items:center;gap:10px}
+.qtd button{width:34px;height:34px;border-radius:50%;border:1px solid var(--choco-2);background:none;color:var(--choco);font-size:18px;cursor:pointer}
+.soma{display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:12px}
+.painel .comprar[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.opcoes{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.card.off .foto{opacity:.55}
+.tag.esgot{background:var(--caramelo)}
+button.comprar:disabled{opacity:.5;cursor:not-allowed}
+.guia{text-align:center;margin:-12px 0 24px}
+.link{background:none;border:0;color:var(--choco);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+#guiaFundo{align-items:center;justify-content:center;padding:20px}
+.rolar{overflow-x:auto}
+.tabela{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+.tabela th,.tabela td{padding:9px 6px;border-bottom:1px solid var(--creme-2);text-align:center;white-space:nowrap}
+.tabela th{font-weight:600;color:var(--choco)}
+.nota{font-size:13px;opacity:.75;margin:0}
+footer a{color:var(--creme);text-decoration:underline}
+/* ===== Acabamento premium ===== */
+body{font-weight:300;-webkit-font-smoothing:antialiased}
+header{box-shadow:0 1px 0 rgba(217,184,163,.2),0 8px 24px rgba(61,38,28,.18)}
+.hero h1{font-weight:300;letter-spacing:.18em}
+.hero .wrap{position:relative;z-index:1}
+.onda{position:absolute;top:0;left:0;width:100%;height:150px;pointer-events:none}
+.hero p{font-weight:300}
+.hero-photo{box-shadow:inset 0 0 0 10px rgba(243,230,220,.06),0 30px 60px rgba(0,0,0,.28);font-weight:300}
+.btn{font-weight:400}
+.perks{font-weight:400}
+.titulo{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:500;letter-spacing:.3em}
+.chip{font-weight:400;letter-spacing:.04em;transition:background .2s,color .2s}
+.chip:hover{background:var(--creme-2)}
+.chip[aria-pressed="true"]:hover{background:var(--choco)}
+.foto{overflow:hidden;box-shadow:0 10px 28px rgba(61,38,28,.14)}
+.foto img{transition:transform .7s}
+.card:hover .foto img{transform:scale(1.04)}
+.card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:500;margin-top:14px}
+.preco{font-weight:500;font-size:17px;letter-spacing:.04em;color:var(--choco-2)}
+.comprar{letter-spacing:.08em;font-weight:400;transition:background .2s}
+.tam{font-weight:300}
+.sobre h2{font-weight:400;letter-spacing:.04em}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:44px 20px 32px;line-height:1.9}
+footer .marca-rodape{font-size:34px;letter-spacing:.3em;color:var(--creme);font-weight:300;line-height:1}
+footer .mini{font-size:11px;letter-spacing:.7em;margin:6px 0 18px;padding-left:.7em}
+footer p{margin:0}
+footer small{display:block;margin-top:18px;opacity:.6;letter-spacing:.04em}
+.fundo.on{animation:aparecer .25s ease-out}
+.caixa{animation:subir .3s ease-out}
+.painel{animation:entrar .3s ease-out}
+@keyframes aparecer{from{opacity:0}}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+@keyframes entrar{from{transform:translateX(40px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.fundo.on,.caixa,.painel{animation:none}.foto img{transition:none}}
+@media (min-width:820px){
+  header nav{display:flex}.menu-btn,.tabbar{display:none}
+  body{padding-bottom:0}.zap{bottom:24px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;padding:80px 24px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="menu-btn" aria-label="Menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav aria-label="Principal"><a href="#colecao">Coleção</a><a href="#sobre">Sobre</a></nav>
+  <!-- ESPAÇO DA LOGO: troque o texto abaixo por <img src="SUA-LOGO.png" alt="Emíika Fit Wear"> -->
+  <a class="logo" href="#inicio" aria-label="Emíika Fit Wear">SUA LOGO AQUI</a>
+  <nav aria-label="Atalhos"><a href="#favoritos">Favoritos</a><a href="https://wa.me/5587996026860" target="_blank" rel="noopener">Contato</a></nav>
+  <button class="bag-btn" id="abrirSacola" aria-label="Abrir sacola"><span class="badge" hidden>0</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></button>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <svg class="onda" viewBox="0 0 800 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C140 10 300 20 440 85S700 150 800 50" fill="none" stroke="#d9b8a3" stroke-opacity=".4" stroke-width="1.2"/></svg>
+    <div class="wrap">
+      <div>
+        <h1 class="serif">EMÍIKA</h1>
+        <div class="sub">FIT WEAR</div>
+        <p>Conforto, estilo e autoconfiança em um só look.</p>
+        <a class="btn" href="#colecao">Conheça a coleção <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="hero-photo">Foto principal da campanha<br>(troque por uma imagem sua)</div>
+    </div>
+  </div>
+
+  <div class="perks">
+    <div><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 6 3-6M12 21 9 9m3 12 3-12"/></svg>Qualidade<br>Premium</div>
+    <div><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-.01M18 19a2 2 0 1 0 0-.01"/></svg>Entrega<br>para todo o Brasil</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg>Compra<br>Segura</div>
+  </div>
+
+  <section id="colecao">
+    <h2 class="titulo">Nossa coleção</h2>
+    <div class="filtros" id="filtros"><button class="chip" data-f="todos" aria-pressed="true">Todos</button><button class="chip" data-f="top" aria-pressed="false">Tops</button><button class="chip" data-f="bottom" aria-pressed="false">Leggings e shorts</button><button class="chip" data-f="conjunto" aria-pressed="false">Conjuntos</button></div>
+    <p class="guia"><button class="link" id="abrirGuia">Guia de tamanhos</button></p>
+    <div class="grid" id="produtos"></div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <h2 class="serif">Treine com estilo</h2>
+    <p>Peças pensadas para acompanhar você do treino ao dia a dia, com tecido macio, modelagem que valoriza e acabamento de qualidade.</p>
+    <div class="acoes"><a class="btn" id="falar" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="btn" id="insta2" target="_blank" rel="noopener">Ver no Instagram</a></div>
+  </section>
+</main>
+
+<footer><div class="serif marca-rodape">EMÍIKA</div><div class="mini">FIT WEAR</div>
+  <p>Atendimento pelo WhatsApp (87) 99602-6860</p>
+  <a id="insta" target="_blank" rel="noopener">Instagram @_emiika</a>
+  <small>© 2026 Emíika Fit Wear. Todos os direitos reservados.</small></footer>
+
+<a class="zap" id="zap" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.9 2.100c.1.200.1.400 0 .6l-.4.600-.3.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.200 1.300 2.500 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.100.1.700-.1 1.300z"/></svg>
+</a>
+
+<nav class="tabbar" aria-label="Menu inferior">
+  <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Início</a>
+  <a href="#colecao"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Coleção</a>
+  <a href="#colecao"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg>Favoritos</a>
+  <a href="#sacola" class="abrirSacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>Sacola<span class="badge" hidden>0</span></a>
+</nav>
+
+<div class="fundo" id="guiaFundo" role="dialog" aria-modal="true" aria-labelledby="guiaT"><div class="caixa"><h3 class="serif" id="guiaT">Guia de tamanhos</h3>
+<div class="rolar"><table class="tabela"><thead><tr><th>Tam.</th><th>Busto (cm)</th><th>Cintura (cm)</th><th>Quadril (cm)</th></tr></thead><tbody>
+<tr><td>P</td><td>80 a 86</td><td>62 a 68</td><td>88 a 94</td></tr>
+<tr><td>M</td><td>86 a 92</td><td>68 a 74</td><td>94 a 100</td></tr>
+<tr><td>G</td><td>92 a 98</td><td>74 a 80</td><td>100 a 106</td></tr>
+<tr><td>GG</td><td>98 a 104</td><td>80 a 86</td><td>106 a 112</td></tr></tbody></table></div>
+<p class="nota">Meça com uma fita métrica, sem apertar. Na dúvida entre dois tamanhos, chame a gente no WhatsApp.</p>
+<button class="btn cheio" id="fecharGuia">Entendi</button></div></div>
+<div class="fundo" id="aviso" role="dialog" aria-modal="true" aria-labelledby="avisoT"><div class="caixa"><h3 class="serif" id="avisoT">Adicionado à sacola</h3><p id="avisoP"></p><button class="btn cheio" id="irSacola">Ir para a sacola</button><button class="btn" id="continuar">Continuar comprando</button></div></div>
+<div class="fundo" id="sacolaFundo"><aside class="painel" role="dialog" aria-modal="true" aria-label="Sacola"><div class="topo"><h3 class="serif">Sua sacola</h3><button class="x" id="fechar" aria-label="Fechar sacola">✕</button></div><ul id="itens"></ul><div class="soma"><span>Total</span><span id="total"></span></div><a class="comprar" id="finalizar" target="_blank" rel="noopener">Finalizar pelo WhatsApp</a><button class="btn" id="continuar2">Continuar comprando</button></aside></div>
+<script>
+// ===== CONFIGURAÇÃO =====
+var WHATSAPP = "5587996026860"; // (87) 99602-6860
+var TAMANHOS = ["P","M","G","GG"];
+var CORES = ["Marrom","Preto"]; // cores padrão. Para uma peça específica, use cores:["Marrom","Bege"]
+var INSTAGRAM = "_emiika"; // troque pelo @ da loja, sem o @
+// cat: "conjunto", "top" (parte de cima) ou "bottom" (parte de baixo). Fotos: coloque o endereço em "foto".
+var PRODUTOS = [
+  {nome:"Conjunto Essence", preco:129.90, cat:"conjunto", novo:true,  foto:""},
+  {nome:"Conjunto Move",    preco:139.90, cat:"conjunto", novo:true,  foto:""},
+  {nome:"Top Essence",      preco:69.90,  cat:"top",      novo:false, foto:""},
+  {nome:"Top Zíper",        preco:79.90,  cat:"top",      novo:false, foto:"", esgotado:true}, // esgotado:true desativa a compra
+  {nome:"Legging Cintura Alta", preco:89.90, cat:"bottom", novo:false, foto:""},
+  {nome:"Short Move",       preco:69.90,  cat:"bottom",   novo:false, foto:"", cores:["Marrom","Bege"]}
+];
+
+var filtro = "todos", favs = {}, sacola = [];
+try { sacola = JSON.parse(localStorage.getItem("emiika-sacola") || "[]"); } catch(e) { sacola = []; }
+
+function $(s){ return document.querySelector(s); }
+function brl(n){ return "R$ " + n.toFixed(2).replace(".", ","); }
+function zapLink(msg){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg); }
+function abrir(s){ $(s).classList.add("on"); }
+function fechar(s){ $(s).classList.remove("on"); }
+
+var heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
+var bagIcon = '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0" style="fill:none;stroke:currentColor;stroke-width:1.6"/></svg>';
+
+function vitrine(){
+  $("#produtos").innerHTML = PRODUTOS.map(function(p, i){
+    if (filtro !== "todos" && p.cat !== filtro) return "";
+    var off = p.esgotado ? " disabled" : "";
+    return '<article class="card' + (p.esgotado ? ' off' : '') + '"><div class="foto">' + (p.foto ? '<img src="'+p.foto+'" alt="'+p.nome+'">' : 'Foto do produto') +
+      (p.esgotado ? '<span class="tag esgot">Esgotado</span>' : p.novo ? '<span class="tag">Novo</span>' : '') +
+      '<button class="fav" data-n="'+p.nome+'" aria-pressed="'+(!!favs[p.nome])+'" aria-label="Favoritar '+p.nome+'">' + heart + '</button></div>' +
+      '<h3>'+p.nome+'</h3><div class="preco">'+brl(p.preco)+'</div>' +
+      '<div class="opcoes"><select class="tam" id="t'+i+'"'+off+' aria-label="Tamanho de '+p.nome+'">' + (p.tam||TAMANHOS).map(function(t){return '<option>'+t+'</option>';}).join("") + '</select>' +
+      '<select class="tam" id="c'+i+'"'+off+' aria-label="Cor de '+p.nome+'">' + (p.cores||CORES).map(function(c){return '<option>'+c+'</option>';}).join("") + '</select></div>' +
+      '<button class="comprar" data-add="'+i+'"'+off+'>' + (p.esgotado ? 'Esgotado' : bagIcon + 'Adicionar à sacola') + '</button></article>';
+  }).join("") || '<p class="vazio">Nenhuma peça nesta categoria ainda.</p>';
+}
+
+function atualizar(){
+  var n = sacola.reduce(function(a,x){return a+x.qtd;}, 0);
+  var tot = sacola.reduce(function(a,x){return a+x.qtd*x.preco;}, 0);
+  document.querySelectorAll(".badge").forEach(function(b){ b.textContent = n; b.hidden = !n; });
+  $("#itens").innerHTML = sacola.length ? sacola.map(function(x, i){
+    return '<li><div><strong>'+x.nome+'</strong><br><small>Tamanho '+x.tam+(x.cor ? ', '+x.cor : '')+', '+brl(x.preco)+'</small></div>' +
+      '<div class="qtd"><button data-q="'+i+'" data-d="-1" aria-label="Diminuir">−</button><span>'+x.qtd+'</span><button data-q="'+i+'" data-d="1" aria-label="Aumentar">+</button></div></li>';
+  }).join("") : '<li class="vazio">Sua sacola está vazia.</li>';
+  $("#total").textContent = brl(tot);
+  var f = $("#finalizar");
+  if (n) {
+    f.href = zapLink("Olá! Quero fazer este pedido da Emíika Fit Wear:\n" + sacola.map(function(x){
+      return "- " + x.qtd + "x " + x.nome + " (tam. " + x.tam + (x.cor ? ", cor " + x.cor : "") + ") - " + brl(x.preco*x.qtd);
+    }).join("\n") + "\nTotal: " + brl(tot));
+    f.setAttribute("aria-disabled", "false");
+  } else { f.removeAttribute("href"); f.setAttribute("aria-disabled", "true"); }
+  try { localStorage.setItem("emiika-sacola", JSON.stringify(sacola)); } catch(e) {}
+}
+
+$("#filtros").onclick = function(e){
+  var b = e.target.closest(".chip"); if (!b) return;
+  filtro = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed", c === b); });
+  vitrine();
+};
+$("#produtos").onclick = function(e){
+  var f = e.target.closest(".fav");
+  if (f) { var n = f.dataset.n; favs[n] = !favs[n]; f.setAttribute("aria-pressed", !!favs[n]); return; }
+  var a = e.target.closest("[data-add]"); if (!a) return;
+  var p = PRODUTOS[a.dataset.add], t = $("#t" + a.dataset.add).value, c = $("#c" + a.dataset.add).value;
+  var x = sacola.find(function(i){ return i.nome === p.nome && i.tam === t && i.cor === c; });
+  if (x) x.qtd++; else sacola.push({nome:p.nome, tam:t, cor:c, preco:p.preco, qtd:1});
+  atualizar();
+  $("#avisoP").textContent = p.nome + " (tamanho " + t + ", " + c + ")";
+  abrir("#aviso");
+};
+$("#itens").onclick = function(e){
+  var b = e.target.closest("[data-q]"); if (!b) return;
+  var x = sacola[b.dataset.q]; x.qtd += +b.dataset.d;
+  if (x.qtd < 1) sacola.splice(b.dataset.q, 1);
+  atualizar();
+};
+document.querySelectorAll("#abrirSacola,.abrirSacola").forEach(function(b){
+  b.onclick = function(e){ e.preventDefault(); abrir("#sacolaFundo"); };
+});
+$("#irSacola").onclick = function(){ fechar("#aviso"); abrir("#sacolaFundo"); };
+$("#continuar").onclick = function(){ fechar("#aviso"); };
+$("#continuar2").onclick = $("#fechar").onclick = function(){ fechar("#sacolaFundo"); };
+["#aviso","#sacolaFundo","#guiaFundo"].forEach(function(id){ $(id).onclick = function(e){ if (e.target === this) fechar(id); }; });
+document.onkeydown = function(e){ if (e.key === "Escape") { fechar("#aviso"); fechar("#sacolaFundo"); fechar("#guiaFundo"); } };
+
+$("#abrirGuia").onclick = function(){ abrir("#guiaFundo"); };
+$("#fecharGuia").onclick = function(){ fechar("#guiaFundo"); };
+$("#insta").href = $("#insta2").href = "https://instagram.com/" + INSTAGRAM;
+var oi = zapLink("Olá! Vim pelo site da Emíika Fit Wear e gostaria de mais informações.");
+$("#zap").href = oi; $("#falar").href = oi;
+vitrine(); atualizar();
+</script>
+</body>
+</html>
