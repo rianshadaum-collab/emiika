@@ -7,6 +7,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+// Procura a logo na pasta do site e depois em imagens/. Para usar outro nome, adicione na lista.
+var LOGOS = ["logo.png","imagens/logo.png","logo.jpg","imagens/logo.jpg","logo.jpeg","imagens/logo.jpeg","logo.webp","imagens/logo.webp","logo.svg","imagens/logo.svg"];
+function tentarLogo(img){ var i = +(img.dataset.i || 0) + 1; if (i < LOGOS.length) { img.dataset.i = i; img.src = LOGOS[i]; } else img.remove(); }
+</script>
 <style>
 :root{
   --choco:#3d261c; --choco-2:#5a3a2c; --caramelo:#a9795f; --areia:#d9b8a3;
@@ -220,6 +225,12 @@ header nav a[aria-current]{border-bottom:1px solid var(--areia);padding-bottom:4
 .insta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .insta a{position:relative;overflow:hidden;aspect-ratio:1;border-radius:16px;background:linear-gradient(160deg,var(--areia),var(--caramelo));display:grid;place-items:center;color:var(--choco);font-size:13px;letter-spacing:.1em}
 .insta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tamFundo{align-items:center;justify-content:center;padding:20px}
+.caixa p{margin:0}
+.tams{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 6px}
+.tams button{min-width:60px;height:54px;border-radius:14px;border:1px solid var(--choco-2);background:none;color:var(--choco);font:inherit;font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.tams button[aria-pressed="true"]{background:var(--choco);color:var(--creme)}
+.caixa .btn:disabled{opacity:.4;cursor:not-allowed}
 @media (min-width:820px){
   header{display:grid;grid-template-columns:1fr auto 1fr}header nav{display:flex}header .bag-btn{justify-self:end}.filtros{flex-wrap:wrap;justify-content:center;overflow:visible}.menu-btn,.tabbar{display:none}
   body{padding-bottom:0}.zap{bottom:24px}
@@ -241,7 +252,7 @@ header nav a[aria-current]{border-bottom:1px solid var(--areia);padding-bottom:4
   <button class="menu-btn" id="abrirMenu" aria-label="Abrir menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <nav aria-label="Principal"><a href="#inicio" data-nav="inicio">Início</a><a href="#produtos" data-nav="produtos">Produtos</a><a href="#contato">Contato</a></nav>
   <!-- LOGO: coloque o arquivo em imagens/logo.png. Se não existir, aparece o texto "SUA LOGO AQUI". -->
-  <a class="logo" href="#inicio" aria-label="Emíika Fit Wear"><img src="imagens/logo.png" alt="Emíika Fit Wear" onerror="this.remove()"><span>SUA LOGO AQUI</span></a>
+  <a class="logo" href="#inicio" aria-label="Emíika Fit Wear"><img src="logo.png" alt="Emíika Fit Wear" onerror="tentarLogo(this)"><span>SUA LOGO AQUI</span></a>
   
   <button class="bag-btn" id="abrirSacola" aria-label="Abrir sacola"><span class="badge" hidden>0</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg></button>
 </header>
@@ -268,33 +279,8 @@ header nav a[aria-current]{border-bottom:1px solid var(--areia);padding-bottom:4
     <div><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM8.5 12l2.5 2.5 4.5-5"/></svg>Compra<br>Segura</div>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div class="trilho">
-    <div class="grupo serif"><span>Conforto</span><span>Estilo</span><span>Autoconfiança</span><span>Conforto</span><span>Estilo</span><span>Autoconfiança</span></div>
-    <div class="grupo serif"><span>Conforto</span><span>Estilo</span><span>Autoconfiança</span><span>Conforto</span><span>Estilo</span><span>Autoconfiança</span></div>
-  </div></div>
-
   <section><h2 class="titulo">Compre por categoria</h2><div class="cats" id="cats"></div></section>
 
-  <div class="faixa"><div class="in">
-    <div class="eyebrow">Nossa essência</div>
-    <blockquote class="serif">Peças feitas para acompanhar cada movimento e realçar quem você é.</blockquote>
-    <div class="pilares">
-      <div><h3 class="serif">Conforto</h3><p>Toque macio e liberdade para treinar do início ao fim.</p></div>
-      <div><h3 class="serif">Estilo</h3><p>Modelagens que valorizam e combinam entre si.</p></div>
-      <div><h3 class="serif">Autoconfiança</h3><p>Para você se sentir bem dentro e fora da academia.</p></div>
-    </div>
-  </div></div>
-
-  <section><div class="look">
-    <div class="look-foto"><span>Foto do lookbook<br>(imagens/lookbook.jpg)</span><img src="imagens/lookbook.jpg" alt="Look Emíika Fit Wear" onerror="this.remove()"></div>
-    <div><div class="eyebrow">Monte seu look</div><h2 class="serif">Combine do seu jeito</h2>
-    <p>Top com legging, top com short, macaquinho ou macacão: escolha peça por peça ou leve o conjunto completo.</p>
-    <a class="btn escuro" href="#produtos" data-f="conjunto">Ver conjuntos <span aria-hidden="true">›</span></a></div>
-  </div></section>
-
-  <section><h2 class="titulo">Acompanhe no Instagram</h2>
-    <div class="insta"><a><span>@_emiika</span><img src="imagens/insta-1.jpg" alt="" onerror="this.remove()"></a><a><span>@_emiika</span><img src="imagens/insta-2.jpg" alt="" onerror="this.remove()"></a><a><span>@_emiika</span><img src="imagens/insta-3.jpg" alt="" onerror="this.remove()"></a><a><span>@_emiika</span><img src="imagens/insta-4.jpg" alt="" onerror="this.remove()"></a></div>
-  </section>
 </div>
 
 <div id="produtos" hidden>
@@ -335,6 +321,11 @@ header nav a[aria-current]{border-bottom:1px solid var(--areia);padding-bottom:4
 <li><a href="#contato">Contato</a></li>
 <li><button class="acc" id="menuSacola">Sacola</button></li></ul>
 <a class="link" id="insta3" target="_blank" rel="noopener">Instagram @_emiika</a></nav></div>
+<div class="fundo" id="tamFundo" role="dialog" aria-modal="true" aria-labelledby="tamT"><div class="caixa"><h3 class="serif" id="tamT">Escolha o tamanho</h3><p id="tamNome"></p>
+<div class="tams" id="tams"></div>
+<button class="link" id="abrirGuia2">Não sabe seu tamanho? Veja o guia</button>
+<button class="btn cheio" id="confirmarTam" disabled>Escolha um tamanho</button>
+<button class="btn" id="cancelarTam">Cancelar</button></div></div>
 <div class="fundo" id="guiaFundo" role="dialog" aria-modal="true" aria-labelledby="guiaT"><div class="caixa"><h3 class="serif" id="guiaT">Guia de tamanhos</h3>
 <div class="rolar"><table class="tabela"><thead><tr><th>Tam.</th><th>Busto (cm)</th><th>Cintura (cm)</th><th>Quadril (cm)</th></tr></thead><tbody>
 <tr><td>P</td><td>80 a 86</td><td>62 a 68</td><td>88 a 94</td></tr>
@@ -349,11 +340,11 @@ header nav a[aria-current]{border-bottom:1px solid var(--areia);padding-bottom:4
 // ===== CONFIGURAÇÃO =====
 var WHATSAPP = "5587996026860"; // (87) 99602-6860
 var TAMANHOS = ["P","M","G","GG"];
-var CORES = ["Marrom","Preto"]; // cores padrão. Para uma peça específica, use cores:["Marrom","Bege"]
 var INSTAGRAM = "_emiika"; // troque pelo @ da loja, sem o @
 // Categorias: [código usado em "cat" nos produtos, nome que aparece no site]
 var CATEGORIAS = [["conjunto","Conjuntos"],["camiseta","Camisetas"],["top","Tops"],["legging","Leggings"],["short","Shorts"],["macaquinho","Macaquinhos"],["macacao","Macacão"]];
 // cat: use um dos códigos de CATEGORIAS (conjunto, camiseta, top, legging, short, macaquinho, macacao). Fotos: imagens/nome.jpg
+// Cores: cadastre cada cor como uma peça separada, com a cor no nome. Ex.: "Short Move Marrom" e "Short Move Bege".
 var PRODUTOS = [
   {nome:"Conjunto Essence", preco:129.90, cat:"conjunto", novo:true,  foto:"imagens/conjunto-essence.jpg"},
   {nome:"Conjunto Move",    preco:139.90, cat:"conjunto", novo:true,  foto:"imagens/conjunto-move.jpg"},
@@ -361,7 +352,7 @@ var PRODUTOS = [
   {nome:"Top Essence",      preco:69.90,  cat:"top",      novo:false, foto:"imagens/top-essence.jpg"},
   {nome:"Top Zíper",        preco:79.90,  cat:"top",      novo:false, foto:"imagens/top-ziper.jpg", esgotado:true}, // esgotado:true desativa a compra
   {nome:"Legging Cintura Alta", preco:89.90, cat:"legging", novo:false, foto:"imagens/legging-cintura-alta.jpg"},
-  {nome:"Short Move",       preco:69.90,  cat:"short",    novo:false, foto:"imagens/short-move.jpg", cores:["Marrom","Bege"]},
+  {nome:"Short Move",       preco:69.90,  cat:"short",    novo:false, foto:"imagens/short-move.jpg"},
   {nome:"Macaquinho Flow",  preco:119.90, cat:"macaquinho", novo:true, foto:"imagens/macaquinho-flow.jpg"},
   {nome:"Macacão Power",    preco:149.90, cat:"macacao",  novo:false, foto:"imagens/macacao-power.jpg"}
 ];
@@ -386,8 +377,6 @@ function vitrine(){
       (p.esgotado ? '<span class="tag esgot">Esgotado</span>' : p.novo ? '<span class="tag">Novo</span>' : '') +
       '<button class="fav" data-n="'+p.nome+'" aria-pressed="'+(!!favs[p.nome])+'" aria-label="Favoritar '+p.nome+'">' + heart + '</button></div>' +
       '<h3>'+p.nome+'</h3><div class="preco">'+brl(p.preco)+'</div>' +
-      '<div class="opcoes"><select class="tam" id="t'+i+'"'+off+' aria-label="Tamanho de '+p.nome+'">' + (p.tam||TAMANHOS).map(function(t){return '<option>'+t+'</option>';}).join("") + '</select>' +
-      '<select class="tam" id="c'+i+'"'+off+' aria-label="Cor de '+p.nome+'">' + (p.cores||CORES).map(function(c){return '<option>'+c+'</option>';}).join("") + '</select></div>' +
       '<button class="comprar" data-add="'+i+'"'+off+'>' + (p.esgotado ? 'Esgotado' : bagIcon + 'Adicionar à sacola') + '</button></article>';
   }).join("") || '<p class="vazio">Nenhuma peça nesta categoria ainda.</p>';
 }
@@ -463,13 +452,30 @@ $("#grade").onclick = function(e){
   var f = e.target.closest(".fav");
   if (f) { var n = f.dataset.n; favs[n] = !favs[n]; f.setAttribute("aria-pressed", !!favs[n]); return; }
   var a = e.target.closest("[data-add]"); if (!a) return;
-  var p = PRODUTOS[a.dataset.add], t = $("#t" + a.dataset.add).value, c = $("#c" + a.dataset.add).value;
-  var x = sacola.find(function(i){ return i.nome === p.nome && i.tam === t && i.cor === c; });
-  if (x) x.qtd++; else sacola.push({nome:p.nome, tam:t, cor:c, preco:p.preco, qtd:1});
-  atualizar();
-  $("#avisoP").textContent = p.nome + " (tamanho " + t + ", " + c + ")";
+  pendente = PRODUTOS[a.dataset.add]; tamanho = "";
+  $("#tamNome").textContent = pendente.nome + " - " + brl(pendente.preco);
+  $("#tams").innerHTML = (pendente.tam || TAMANHOS).map(function(t){ return '<button data-t="'+t+'" aria-pressed="false">'+t+'</button>'; }).join("");
+  $("#confirmarTam").disabled = true; $("#confirmarTam").textContent = "Escolha um tamanho";
+  abrir("#tamFundo");
+};
+var pendente = null, tamanho = "";
+$("#tams").onclick = function(e){
+  var b = e.target.closest("[data-t]"); if (!b) return;
+  tamanho = b.dataset.t;
+  document.querySelectorAll("#tams button").forEach(function(x){ x.setAttribute("aria-pressed", x === b); });
+  var c = $("#confirmarTam"); c.disabled = false; c.textContent = "Adicionar à sacola";
+};
+$("#confirmarTam").onclick = function(){
+  if (!pendente || !tamanho) return;
+  var p = pendente, t = tamanho;
+  var x = sacola.find(function(i){ return i.nome === p.nome && i.tam === t; });
+  if (x) x.qtd++; else sacola.push({nome:p.nome, tam:t, preco:p.preco, qtd:1});
+  fechar("#tamFundo"); atualizar();
+  $("#avisoP").textContent = p.nome + " (tamanho " + t + ")";
   abrir("#aviso");
 };
+$("#cancelarTam").onclick = function(){ fechar("#tamFundo"); };
+$("#abrirGuia2").onclick = function(){ abrir("#guiaFundo"); };
 $("#itens").onclick = function(e){
   var b = e.target.closest("[data-q]"); if (!b) return;
   var x = sacola[b.dataset.q]; x.qtd += +b.dataset.d;
@@ -482,8 +488,8 @@ document.querySelectorAll("#abrirSacola,.abrirSacola").forEach(function(b){
 $("#irSacola").onclick = function(){ fechar("#aviso"); abrir("#sacolaFundo"); };
 $("#continuar").onclick = function(){ fechar("#aviso"); };
 $("#continuar2").onclick = $("#fechar").onclick = function(){ fechar("#sacolaFundo"); };
-["#aviso","#sacolaFundo","#guiaFundo"].forEach(function(id){ $(id).onclick = function(e){ if (e.target === this) fechar(id); }; });
-document.onkeydown = function(e){ if (e.key === "Escape") { fechar("#aviso"); fechar("#sacolaFundo"); fechar("#guiaFundo"); fechar("#menuFundo"); } };
+["#aviso","#sacolaFundo","#guiaFundo","#tamFundo"].forEach(function(id){ $(id).onclick = function(e){ if (e.target === this) fechar(id); }; });
+document.onkeydown = function(e){ if (e.key === "Escape") { fechar("#aviso"); fechar("#sacolaFundo"); fechar("#guiaFundo"); fechar("#menuFundo"); fechar("#tamFundo"); } };
 
 $("#abrirGuia").onclick = function(){ abrir("#guiaFundo"); };
 $("#fecharGuia").onclick = function(){ fechar("#guiaFundo"); };
